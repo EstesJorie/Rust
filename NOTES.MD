@@ -467,6 +467,7 @@ fn main() {
     account.check_balance();
 }
 ```
+
 ```bash
 Alice's account balance: $1055.55
 ```
@@ -594,3 +595,59 @@ fn main() {
 ```
 
 ## Shadowing
+
+You can declare a new variable with the same name as the previous variable. The first variable is therefore ***shadowed*** by the second one, which is what the compiler will see.
+
+```rust
+fn main() {
+    let x = 5; 
+
+    let x = x + 1; 
+
+    println!("The value of x is: {x}");
+}
+```
+
+Here the first variable `x=5` is then shadowed by the second `x` variable which increments the original value by one. The compiler will only see the second variable, and therefore we can say that the second variable shadows the first one.
+
+```rust
+fn main() {
+    let x = 5; 
+
+    let x = x + 1; 
+
+    {
+        let x = x * 2;
+        println!("The value of x in the inner scope is: {x}");
+    }
+
+    println!("The value of x is: {x}");
+}
+```
+
+Having a different code block results in the second `x` variable been shadowed by the new `x = x*2` variable. Therefore, we would expect to see:
+
+```bash
+The value of x in the inner scope is: 12
+The value of x is: 6
+```
+
+> Note: Shadowing is not the same as marking a variable as `mut`
+
+## Comments
+
+Comments allow us to make notes about the purpose of particular functions or specific lines of code do. They are ignored by the compiler.
+
+There are two types of comments:
+
+* One Line Comment = Use `//`
+* Multi-Line Comment = Use `/* */`
+
+```rust
+// This is a single line commment.
+
+/*
+This is a multi-line comment.
+It can span multiple lines.
+*/
+```
