@@ -651,3 +651,96 @@ This is a multi-line comment.
 It can span multiple lines.
 */
 ```
+
+## Control Flow
+
+### If / Else Expressions
+
+An `if` expression allows us to branch our code depending on conditions. If a condition is meet then we run the code, and if it is not then we skip it. 
+
+```rust
+fn main() {
+    let age: u16 = 18;
+
+    if age >= 18 {
+        println!("You are an adult.");
+    } else {
+        println!("You are not an adult.");
+    }
+}
+```
+
+We can also have multiple conditions with an `else` expression:
+
+```rust
+fn main() {
+    let num: u16 = 6;
+
+    if num % 4 == 0 {
+        println!("number is divisible by 4");
+    } else if num % 3 == 0 {
+        println!("number is divisible by 3");
+    } else if num % 2 == 0 {
+        println!("number is divisible by 2");
+    } else {
+        println!("number is not divisible by 4, 3, or 2");
+    }
+}
+```
+
+> Note: The `%` is the ***modulo*** function
+
+We can also use `if` in a `let` statement:
+
+```rust
+fn main() {
+    let condition = true;
+    let number = if condition { 5 } else { 6 };
+    println!("The value of number is: {number}");
+}
+```
+
+If the condition is set to true then we will get the number five, but if the condition is false then we will get the number six. It should be noted that we cannot different types in our if and else in our statement. For example:
+
+```rust
+let condition = false;
+let number = if condition {5} else {"six"};
+```
+
+This will cause a type error as the number six is a `&str` and the compiler expects an integer.
+
+## Loops
+
+Rust provides three types of loops:
+
+1. Loop
+2. While
+3. For
+
+### Loop
+
+The loop keyword is an unconditional loop which tells Rust to execute a block of code repeatedly, until we tell it to stop:
+
+```rust
+loop {
+    println!("Again and again!");
+}
+```
+
+```rust
+fn main() {
+    let mut counter = 0;
+
+    let result = loop {
+        counter += 1;
+
+        if counter == 10 {
+            break counter * 2; 
+        }
+    };
+
+    println!("The result is {result}");
+}
+```
+
+We can use a `loop` to retry an operation that might fail. The code above exemplifies this concept, we set a counter variable equal to zero, and then use the loop to increment the counter until we hit the tenth iteration wherein break out of the control flow and multiply our counter value by 2 and apply it to the `result` variable.
